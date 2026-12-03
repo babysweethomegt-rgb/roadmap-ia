@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BLT5XaqLk41BqKYoqXA9zHxEATx24kTtVtqLS4/ty9c=' https://cdn.jsdelivr.net; connect-src 'self' https://ewkfdqlkxdyygdavimks.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-frLOd01vNfLNDuX7EDizoAxLu0A3mAACIRDhw7xofJ8=' https://cdn.jsdelivr.net; connect-src 'self' https://ewkfdqlkxdyygdavimks.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#1d2bd8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -309,7 +309,7 @@ app.addEventListener('click', e => {
 });
 app.addEventListener('change', e => { if (e.target.id === 'am' || e.target.id === 'pm') { state.times[e.target.id] = e.target.value; save(); } });
 /* ===== Modo PWA: login con correo y contraseña (Supabase), sincronización y notificaciones push ===== */
-const PWA = { url: 'https://ewkfdqlkxdyygdavimks.supabase.co', key: 'sb_publishable_ilI1B-gEFL8ZdnOSclOjPA_wjSjHBjO', vapid: '' };
+const PWA = { url: 'https://ewkfdqlkxdyygdavimks.supabase.co', key: 'sb_publishable_ilI1B-gEFL8ZdnOSclOjPA_wjSjHBjO', vapid: 'BECRhiHu8KovdFZDlbrkXijj5_UqLhazhWW4vTnb2FiMxlOs8kC6aSdPR76-ncpz1-o5F2b7FmEL3gPqWQCwqGc' };
 let sb = null, session = null, authMsg = '';
 const isStandalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
