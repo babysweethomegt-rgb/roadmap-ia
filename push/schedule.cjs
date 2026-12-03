@@ -9,13 +9,15 @@ const Sched = (() => {
   /* Agenda que se corre: cada tarea flexible pendiente que quedó en el pasado se mueve a hoy y empuja a las siguientes.
      Las tareas con fecha fija no se mueven. */
   function schedule(tasks, doneMap, today) {
-    let shift = 0; const out = [];
+    const shifts = {}; const out = [];  // cada ruta (ventas, técnico) se corre por separado
     for (const t of tasks) {
       const done = doneMap[t.id];
       if (t.fixed) { out.push(Object.assign({}, t, { date: t.d, done, moved: 0 })); continue; }
       if (done) { out.push(Object.assign({}, t, { date: t.d, done, moved: 0 })); continue; }
+      const k = t.track || 'ventas'; let shift = shifts[k] || 0;
       let date = addDays(t.d, shift);
       if (date < today) { shift += diff(today, date); date = today; }
+      shifts[k] = shift;
       out.push(Object.assign({}, t, { date, done, moved: diff(date, t.d) }));
     }
     return out;
