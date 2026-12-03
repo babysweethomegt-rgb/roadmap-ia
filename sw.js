@@ -1,5 +1,5 @@
-/* Service worker de Roadmap IA. Versión de caché: e8ce43d265 */
-const CACHE = 'roadmap-ia-e8ce43d265';
+/* Service worker de Roadmap IA. Versión de caché: d360a97e56 */
+const CACHE = 'roadmap-ia-d360a97e56';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
