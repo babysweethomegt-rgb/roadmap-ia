@@ -36,7 +36,7 @@ if (env.DRY_RUN) {
 const need = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY'].filter(k => !env[k]);
 if (need.length) { console.error('Faltan variables: ' + need.join(', ')); process.exit(1); }
 const base = env.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1';
-const H = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY };
+const H = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, ...(String(env.SUPABASE_SERVICE_ROLE_KEY).startsWith('eyJ') ? { Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY } : {}) };
 const get = async p => { const r = await fetch(base + p, { headers: H }); if (!r.ok) throw new Error(`GET ${p.split('?')[0]} ${r.status}`); return r.json(); };
 
 const wp = await import('web-push'); const webpush = wp.default ?? wp;
