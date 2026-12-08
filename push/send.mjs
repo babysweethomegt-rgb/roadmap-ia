@@ -11,7 +11,12 @@ const APP_URL = 'https://babysweethomegt-rgb.github.io/roadmap-ia/';
 const env = process.env;
 const todayGT = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guatemala', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const TODAY = env.TODAY_OVERRIDE || todayGT();
-const MODE = (env.MODE || (new Date().getUTCHours() < 18 ? 'morning' : 'afternoon')).toLowerCase();
+// El modo sale de la hora de Guatemala. GitHub a veces corre el cron con horas de retraso:
+// fuera de las ventanas no se envía nada, para no mandar "buenos días" de noche.
+const hourGT = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Guatemala', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+const autoMode = hourGT >= 6 && hourGT < 11 ? 'morning' : hourGT >= 16 && hourGT < 21 ? 'afternoon' : '';
+const MODE = (env.MODE || autoMode).toLowerCase();
+if (!MODE) { console.log(`Hora de Guatemala ${hourGT}:00 fuera de las ventanas (6-11 y 16-21). No se envía nada.`); process.exit(0); }
 
 export function buildMessage(done, mode, today = TODAY) {
   const list = Sched.todayTasks(Sched.schedule(tasks, done || {}, today), today);
