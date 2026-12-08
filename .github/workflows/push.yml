@@ -1,8 +1,6 @@
 name: Notificaciones diarias
 on:
-  schedule:
-    - cron: "0 13 * * *"   # 07:00 Guatemala
-    - cron: "0 23 * * *"   # 17:00 Guatemala
+  # La hora exacta la pone Supabase (pg_cron → workflow_dispatch): el cron de GitHub se atrasaba horas.
   workflow_dispatch:
     inputs:
       mode:
